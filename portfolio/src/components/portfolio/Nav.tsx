@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
+import { useLanguage } from "@/hooks/use-language";
 
-const links = [
-  { href: "#intro", label: "Introdução" },
-  { href: "#trajetoria", label: "Currículo" },
-  { href: "#projetos", label: "Projetos" },
-  { href: "#habilidades", label: "Habilidades" },
-  { href: "#academico", label: "Acadêmico" },
-  { href: "#certificacoes", label: "Certificações" },
-  { href: "#eventos", label: "Eventos" },
-  { href: "#contato", label: "Contato" },
+const getLinks = (language: "pt" | "en") => [
+  { href: "#intro", label: language === "pt" ? "Introdução" : "About" },
+  { href: "#trajetoria", label: language === "pt" ? "Currículo" : "Resume" },
+  { href: "#projetos", label: language === "pt" ? "Projetos" : "Projects" },
+  { href: "#habilidades", label: language === "pt" ? "Habilidades" : "Skills" },
+  { href: "#academico", label: language === "pt" ? "Acadêmico" : "Academic" },
+  { href: "#certificacoes", label: language === "pt" ? "Certificações" : "Certifications" },
+  { href: "#eventos", label: language === "pt" ? "Eventos" : "Activities" },
+  { href: "#contato", label: language === "pt" ? "Contato" : "Contact" },
 ];
 
 export function Nav() {
   const { theme, toggle } = useTheme();
+  const { language, toggleLanguage } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -24,6 +26,8 @@ export function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const links = getLinks(language);
 
   return (
     <nav
@@ -52,15 +56,22 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <button
+            onClick={toggleLanguage}
+            aria-label={language === "pt" ? "Mudar para inglês" : "Switch to Portuguese"}
+            className="grid h-9 min-w-9 place-items-center rounded-full border border-border bg-surface px-2 text-[10px] font-bold tracking-wider text-foreground transition-colors hover:bg-accent"
+          >
+            {language === "pt" ? "EN" : "PT"}
+          </button>
+          <button
             onClick={toggle}
-            aria-label="Alternar tema"
+            aria-label={language === "pt" ? "Alternar tema" : "Toggle theme"}
             className="grid size-9 place-items-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-accent"
           >
             {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
           <button
             onClick={() => setOpen((v) => !v)}
-            aria-label="Abrir menu"
+            aria-label={language === "pt" ? "Abrir menu" : "Open menu"}
             className="grid size-9 place-items-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-accent lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
