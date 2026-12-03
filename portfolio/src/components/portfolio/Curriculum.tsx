@@ -28,7 +28,7 @@ const entries: Entry[] = [
   {
     periodPt: "Nov 2026 — atual",
     periodEn: "Nov 2026 — present",
-    titlePt: "Student Builder Group Leader",
+    titlePt: "Líder do Student Builder Group",
     titleEn: "Student Builder Group Leader",
     org: "AWS",
     descriptionPt: "Liderança estudantil no Student Builder Group da AWS, com participação em comunidade, tecnologia e desenvolvimento de iniciativas para estudantes.",

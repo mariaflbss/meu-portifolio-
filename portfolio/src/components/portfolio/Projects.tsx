@@ -6,13 +6,15 @@ import apiCrows from "../../assets/images/api-crows-1sem.png";
 import apiKingfisher from "../../assets/images/api-kingfisher-2sem.png";
 import apiJavatheHutt from "../../assets/images/api-javathehutt-3sem.png";
 import agenteFilmes from "../../assets/images/data-agent-filmes.png";
+import embaixadoresGoogle from "../../assets/images/embaixadores-google.png";
 import sistemaAtlantis from "../../assets/images/sistema-gestao-atlantis.png";
 import { useLanguage } from "@/hooks/use-language";
 
 type Localized = { pt: string; en: string };
 
 type Project = {
-  name: string;
+  id: string;
+  name: Localized;
   category: Localized;
   cover?: string;
   description: Localized;
@@ -22,6 +24,7 @@ type Project = {
   results: { pt: string[]; en: string[] };
   tech: string[];
   repo: string;
+  liveUrl?: string;
   gallery: string[];
 };
 
@@ -29,7 +32,8 @@ const same = (text: string): Localized => ({ pt: text, en: text });
 
 const projects: Project[] = [
   {
-    name: "GuiaMobi Acessível",
+    id: "guiamobi",
+    name: same("GuiaMobi Acessível"),
     category: { pt: "Projeto de Desenvolvimento | Mobilidade e Acessibilidade", en: "Development Project | Mobility and Accessibility" },
     cover: guiaMobi,
     description: {
@@ -53,11 +57,12 @@ const projects: Project[] = [
       en: ["Mobile app for trip tracking.", "Accessibility and voice interaction features.", "API integration supporting the application."],
     },
     tech: ["React Native", "TypeScript", "Expo", "Node.js", "API REST"],
-    repo: "",
+    repo: "https://github.com/mariaflbss/guiamobi/tree/main",
     gallery: [guiaMobi],
   },
   {
-    name: "DATA PANIC / Kernel Panic",
+    id: "data-panic",
+    name: same("Plataforma de monitoramento de desastres naturais - Kernel Panic"),
     category: { pt: "Aprendizagem por Projeto Integrado | 4º Semestre", en: "Integrated Project Learning | 4th Semester" },
     cover: dataPanic,
     description: {
@@ -81,12 +86,14 @@ const projects: Project[] = [
       en: ["Monitoring API development.", "PostgreSQL database integration.", "Resources for availability, ingestion, and data tracking.", "Application of development and DevOps practices."],
     },
     tech: ["Node.js", "TypeScript", "PostgreSQL", "Docker", "Prometheus", "Grafana"],
-    repo: "",
+    repo: "https://github.com/Kernel-Panic-FatecSjc/KP-4DSM-API",
     gallery: [dataPanic],
   },
   {
-    name: "Portfólio — Embaixadora Estudantil da Google",
+    id: "portfolio-google",
+    name: { pt: "Portfólio — Embaixadora Estudantil da Google", en: "Portfolio — Google Student Ambassador" },
     category: { pt: "Atuação Estudantil | Google", en: "Student Role | Google" },
+    cover: embaixadoresGoogle,
     description: {
       pt: "Espaço dedicado à minha atuação como Embaixadora Estudantil da Google, reunindo iniciativas, atividades e experiências desenvolvidas no programa.",
       en: "A portfolio space dedicated to my work as a Google Student Ambassador, bringing together initiatives, activities, and experiences from the program.",
@@ -108,11 +115,13 @@ const projects: Project[] = [
       en: ["Documentation of my Google Student Ambassador role.", "Organization of program initiatives and activities."],
     },
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    repo: "",
+    repo: "https://github.com/mariaflbss/gemini-study-guide",
+    liveUrl: "https://gemini-study-guide.vercel.app/",
     gallery: [],
   },
   {
-    name: "Visualização de Dados de Importação e Exportação — Crows",
+    id: "crows",
+    name: { pt: "Visualização de Dados de Importação e Exportação — Crows", en: "Import and Export Data Visualization — Crows" },
     category: { pt: "Aprendizagem por Projeto Integrado | 1º Semestre", en: "Integrated Project Learning | 1st Semester" },
     cover: apiCrows,
     description: {
@@ -140,7 +149,8 @@ const projects: Project[] = [
     gallery: [apiCrows],
   },
   {
-    name: "Plataforma de Gestão Integrada — Kingfisher",
+    id: "kingfisher",
+    name: { pt: "Plataforma de Gestão Integrada — Kingfisher", en: "Integrated Management Platform — Kingfisher" },
     category: { pt: "Aprendizagem por Projeto Integrado | 2º Semestre", en: "Integrated Project Learning | 2nd Semester" },
     cover: apiKingfisher,
     description: {
@@ -168,7 +178,8 @@ const projects: Project[] = [
     gallery: [apiKingfisher],
   },
   {
-    name: "Controle de Apontamento de Horas — Java The Hutt",
+    id: "java-the-hutt",
+    name: { pt: "Controle de Apontamento de Horas — Java The Hutt", en: "Time Tracking Control — Java The Hutt" },
     category: { pt: "Aprendizagem por Projeto Integrado | 3º Semestre", en: "Integrated Project Learning | 3rd Semester" },
     cover: apiJavatheHutt,
     description: {
@@ -196,7 +207,8 @@ const projects: Project[] = [
     gallery: [apiJavatheHutt],
   },
   {
-    name: "Agente de IA para Análise de Filmes (2009–2019)",
+    id: "agente-filmes",
+    name: { pt: "Agente de IA para Análise de Filmes (2009–2019)", en: "AI Agent for Film Analysis (2009–2019)" },
     category: { pt: "Interação Humano Computador | Agentes de Dados", en: "Human-Computer Interaction | Data Agents" },
     cover: agenteFilmes,
     description: {
@@ -224,7 +236,8 @@ const projects: Project[] = [
     gallery: [agenteFilmes],
   },
   {
-    name: "Atlantis — Sistema de Gestão para Hotéis, Pousadas e Resorts",
+    id: "atlantis",
+    name: { pt: "Atlantis — Sistema de Gestão para Hotéis, Pousadas e Resorts", en: "Atlantis — Management System for Hotels, Inns, and Resorts" },
     category: { pt: "Técnicas de Programação II | Desenvolvimento Full Stack", en: "Programming Techniques II | Full-Stack Development" },
     cover: sistemaAtlantis,
     description: {
@@ -275,7 +288,7 @@ export function Projects() {
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p) => (
             <button
-              key={p.name}
+              key={p.id}
               onClick={() => setOpen(p)}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] bg-clip-padding text-left"
             >
@@ -283,7 +296,7 @@ export function Projects() {
                 {p.cover ? (
                   <img
                     src={p.cover}
-                    alt={p.name}
+                    alt={p.name[language]}
                     loading="lazy"
                     width={896}
                     height={672}
@@ -291,7 +304,7 @@ export function Projects() {
                   />
                 ) : (
                   <div className="flex size-full items-center justify-center bg-gradient-to-br from-brand-accent/30 via-black/30 to-black/70 p-8 text-center">
-                    <span className="font-display text-3xl text-primary-foreground">{p.name}</span>
+                    <span className="font-display text-3xl text-primary-foreground">{p.name[language]}</span>
                   </div>
                 )}
               </div>
@@ -299,7 +312,7 @@ export function Projects() {
                 <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary-foreground/50">
                   {p.category[language]}
                 </span>
-                <h3 className="font-display text-2xl text-primary-foreground">{p.name}</h3>
+                <h3 className="font-display text-2xl text-primary-foreground">{p.name[language]}</h3>
                 <p className="text-sm leading-relaxed text-primary-foreground/60">{p.description[language]}</p>
                 <div className="flex flex-wrap gap-2 pt-2">
                   {p.tech.slice(0, 3).map((t) => (
@@ -334,17 +347,17 @@ function ProjectModal({ project, language, onClose }: { project: Project; langua
         </button>
         <div className="aspect-[16/9] overflow-hidden bg-muted">
           {project.cover ? (
-            <img src={project.cover} alt={project.name} className="size-full object-cover" />
+            <img src={project.cover} alt={project.name[language]} className="size-full object-cover" />
           ) : (
             <div className="flex size-full items-center justify-center bg-gradient-to-br from-brand-accent/30 via-muted to-background p-8 text-center">
-              <span className="font-display text-3xl text-foreground">{project.name}</span>
+              <span className="font-display text-3xl text-foreground">{project.name[language]}</span>
             </div>
           )}
         </div>
         <div className="space-y-8 p-8 md:p-12">
           <div>
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-brand-accent">{project.category[language]}</p>
-            <h3 className="font-display text-3xl md:text-4xl">{project.name}</h3>
+            <h3 className="font-display text-3xl md:text-4xl">{project.name[language]}</h3>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">{project.description[language]}</p>
           </div>
 
@@ -385,6 +398,11 @@ function ProjectModal({ project, language, onClose }: { project: Project; langua
           {project.repo && (
             <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
               <Github className="size-4" /> {pt ? "Ver repositório" : "View repository"}
+            </a>
+          )}
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground hover:bg-accent">
+              <ArrowUpRight className="size-4" /> {pt ? "Ver projeto online" : "View live project"}
             </a>
           )}
         </div>

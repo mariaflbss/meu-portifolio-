@@ -12,7 +12,8 @@ type CertCategory = "Pesquisa" | "Programação" | "Inovação";
 type Cert = {
   titlePt: string;
   titleEn: string;
-  issuer: string;
+  issuerPt: string;
+  issuerEn: string;
   year: string;
   hours: string;
   pdf: string;
@@ -23,7 +24,8 @@ const certs: Cert[] = [
   {
     titlePt: "Artigo Científico Aprovado para Publicação",
     titleEn: "Scientific Article Approved for Publication",
-    issuer: "XVIII Encontro Latino-Americano de Iniciação Científica Júnior",
+    issuerPt: "XVIII Encontro Latino-Americano de Iniciação Científica Júnior",
+    issuerEn: "XVIII Latin American Junior Scientific Initiation Meeting",
     year: "2024",
     hours: "",
     pdf: inicAprovacaoPdf,
@@ -32,7 +34,8 @@ const certs: Cert[] = [
   {
     titlePt: "Apresentação de Trabalho em Evento Científico",
     titleEn: "Research Presentation at a Scientific Event",
-    issuer: "XVIII Encontro Latino-Americano de Iniciação Científica Júnior",
+    issuerPt: "XVIII Encontro Latino-Americano de Iniciação Científica Júnior",
+    issuerEn: "XVIII Latin American Junior Scientific Initiation Meeting",
     year: "2024",
     hours: "36h",
     pdf: inicApresentacaoPdf,
@@ -41,7 +44,8 @@ const certs: Cert[] = [
   {
     titlePt: "Escola de Inovadores",
     titleEn: "Innovators School",
-    issuer: "Centro Paula Souza",
+    issuerPt: "Centro Paula Souza",
+    issuerEn: "Centro Paula Souza",
     year: "2025",
     hours: "40h",
     pdf: escolaInovadoresPdf,
@@ -50,7 +54,8 @@ const certs: Cert[] = [
   {
     titlePt: "Meninas Programadoras",
     titleEn: "Meninas Programadoras",
-    issuer: "Universidade de São Paulo (USP)",
+    issuerPt: "Universidade de São Paulo (USP)",
+    issuerEn: "University of São Paulo (USP)",
     year: "2024",
     hours: "48h",
     pdf: meninasProgramadorasPdf,
@@ -98,7 +103,7 @@ export function Certifications() {
                 <div className="p-6">
                   <h4 className="font-display text-lg leading-snug text-foreground">{pt ? c.titlePt : c.titleEn}</h4>
                   <div className="mt-3 flex items-center justify-between gap-3">
-                    <p className="text-xs text-muted-foreground">{c.issuer}</p>
+                    <p className="text-xs text-muted-foreground">{pt ? c.issuerPt : c.issuerEn}</p>
                     <p className="font-mono text-[10px] tracking-wider text-brand-silver">{c.hours}</p>
                   </div>
                 </div>
@@ -121,8 +126,8 @@ export function Certifications() {
                   {pt ? categoryConfig[open.category].pt : categoryConfig[open.category].en}
                 </span>
                 <h3 className="mt-6 font-display text-2xl">{pt ? open.titlePt : open.titleEn}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{open.issuer}</p>
-                <p className="mt-1 font-mono text-xs text-brand-silver">{open.year} · {open.hours}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{pt ? open.issuerPt : open.issuerEn}</p>
+                <p className="mt-1 font-mono text-xs text-brand-silver">{[open.year, open.hours].filter(Boolean).join(" · ")}</p>
               </div>
             </div>
             <div className="flex items-center justify-between gap-4 border-t border-border p-6">

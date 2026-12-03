@@ -114,7 +114,7 @@ export function Skills() {
         />
 
         <div className="mb-20">
-          <p className="mb-8 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-accent">Hard Skills</p>
+          <p className="mb-8 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-accent">{pt ? "Competências Técnicas" : "Hard Skills"}</p>
           <div className="grid gap-10 md:grid-cols-2">
             {hard.map((g) => (
               <div key={g.en}>
@@ -141,7 +141,7 @@ export function Skills() {
         </div>
 
         <div>
-          <p className="mb-8 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-accent">Soft Skills</p>
+          <p className="mb-8 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-accent">{pt ? "Competências Comportamentais" : "Soft Skills"}</p>
           <div className="grid gap-8 md:grid-cols-2">
             {soft.map((s) => {
               const skills = pt ? s.skillsPt : s.skillsEn;
